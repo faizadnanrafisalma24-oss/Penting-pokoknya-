@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Selamat Ulang Tahun 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{
+  background:linear-gradient(#ffd6e8,#fff);
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.page{display:none;text-align:center}
+.page.active{display:block}
+h1{font-family:"Great Vibes";font-size:42px;margin-bottom:10px}
+button,input{
+  padding:12px 18px;
+  border:none;
+  border-radius:14px;
+  margin:10px;
+  font-size:16px;
+}
+button{background:#ff7aa2;color:white}
+.puzzle{
+  display:grid;
+  grid-template-columns:repeat(3,100px);
+  grid-template-rows:repeat(3,100px);
+  gap:6px;
+  justify-content:center;
+  margin:15px auto;
+}
+.tile{
+  width:100px;
+  height:100px;
+  background-image:url("Img/foto1.jpg");
+  background-size:300px 300px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.book{
+  background:#fff;
+  padding:22px;
+  border-radius:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+  max-width:360px;
+  animation:openBook .8s ease;
+}
+@keyframes openBook{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.book p{font-size:14px;line-height:1.8;text-align:left;white-space:pre-line}
+.controls button{margin:5px}
+.fall{
+  position:fixed;
+  top:-40px;
+  font-size:22px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+.fire{
+  position:fixed;
+  font-size:26px;
+  animation:boom 1s ease forwards;
+}
+@keyframes boom{
+  from{transform:scale(0);opacity:1}
+  to{transform:scale(2);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page active" id="lock">
+  <h1>🔐 Kunci Rahasia</h1>
+  <input type="password" id="pass" placeholder="Masukkan kunci">
+  <br>
+  <button onclick="checkPass()">Masuk</button>
+</div>
+
+<div class="page" id="puzzlePage">
+  <h1>🧩 Susun Puzzle</h1>
+  <div class="puzzle" id="puzzle"></div>
+  <button onclick="checkPuzzle()">Selesai</button>
+</div>
+
+<div class="page" id="bookPage">
+  <h1>🎂 Selamat Ulang Tahun</h1>
+  <div class="book">
+    <p id="text"></p>
+  </div>
+  <div class="controls">
+    <button onclick="prev()">⬅</button>
+    <button onclick="next()">➡</button>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music/lagu.mp3">
+</audio>
+
+<script>
+function checkPass(){
+  if(pass.value==="1501"){
+    lock.classList.remove("active");
+    puzzlePage.classList.add("active");
+    music.play();
+  }else alert("Password salah 🤍");
+}
+
+const puzzle=document.getElementById("puzzle");
+let order=[0,1,2,3,4,5,6,7,8];
+let first=null;
+
+function shuffle(){
+  order.sort(()=>Math.random()-0.5);
+  render();
+}
+function render(){
+  puzzle.innerHTML="";
+  order.forEach(n=>{
+    const d=document.createElement("div");
+    d.className="tile";
+    d.style.backgroundPosition=
+      `${-(n%3)*100}px ${-Math.floor(n/3)*100}px`;
+    d.onclick=()=>select(d,n);
+    puzzle.appendChild(d);
+  });
+}
+function select(el,n){
+  if(!first){
+    first={el,n};
+    el.style.opacity=".5";
+  }else{
+    const i1=order.indexOf(first.n);
+    const i2=order.indexOf(n);
+    [order[i1],order[i2]]=[order[i2],order[i1]];
+    first.el.style.opacity="1";
+    first=null;
+    render();
+  }
+}
+function checkPuzzle(){
+  if(order.join("")==="012345678"){
+    success();
+    setTimeout(()=>{
+      puzzlePage.classList.remove("active");
+      bookPage.classList.add("active");
+      text.innerText=pages[0];
+    },900);
+  }else alert("Puzzle belum benar 🤍");
+}
+shuffle();
+
+function success(){
+  for(let i=0;i<25;i++){
+    const f=document.createElement("div");
+    f.className="fire";
+    f.innerHTML=["🎆","✨","💖","🌸"][Math.floor(Math.random()*4)];
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }
+}
+const pages = [
+  "Selamat ulang tahunnn 🤍🎉\nHari ini aku cuma mau amu tahu satu hal: kehadiran amu ituu berarti, bukan cuma buat akuu, tapi juga buat banyak orang yang sayang bangettt sama amuu.",
+  "Semoga panjang umurr, diberi kesehatann selalu, dan makin menjadi anak sholehah. Semoga amu tetap semangat selalu rajin untuk beribadah, menjaga sholat, dan senantiasa dekat dengan Allah setiap hari. \nSemoga amu selalu menjadi kebanggaan mama sama papa dan Naya juga kakak.",
+  "Amu itu anak yang baik hati dan mempunyai rasa penuh tanggung jawab, yang selalu berusaha melakukan yang terbaik untuk orang-orang yang amu sayang.\nSemoga amu makin semangat untuk kedepannya, dan selalu bisa bertahan meskipun kadang capek dan lelah.",
+  "Semoga nilai nilaii amu selalu bagus dan semakin meningkat.\nSemoga nilai semester ini, semester depan, dan seterusnya tetap bagus seperti semester kemarin, bahkan diusahakan bisa lebih baik lagi dari sebelumnya.",
+  "Nilai-nilai itu bukan kebetulan, tapi hasil dari usaha amu, doa amu, dan kesungguhan amu sendiri.",
+  "Untuk fosda, semangatt yaa latihannyaa, semoga fosda nya makin hebat dan makin jago.\nUntuk OSN yang lagi amu perjuangkan sekarang, semoga osn amu di permudahkan, di lancarkan dan di kasih yang terbaik sebaik baik mungkin.",
+  "Tentang cita-cita dan universitas yang amu impikan, terus melangkah dengan percaya diri.\nSemoga cita cita amuu tercapai dan semoga amuu keterima di universitas yang amu sukai dan yang amu banggain.",
+  "Semoga semakin banyak orang yang sayang sama amu, dan semakin banyak orang baik di sekitar dan di sekeliling amu, Aminnn..",
+  "Oh iyaa, ingat yaa… amu nggak sendirii. Ada doa yang selalu menyertai langkah amu.\nDan jangan lupa yaa, ada aku yang selalu ada di samping amu, di belakang amu, atau di mana pun itu, aku selalu ada buat amu untuk mendoakan dan mendukung amuu.",
+  "Jangan malu malu yaabkalau sama akuu, santai aja, enjoy aja. Kamu mau apa pun, mau minta tolong apa pun, bilang aja ke aku. Aku bakal usahain terus buat amuu sebisa aku.",
+  "Semoga untuk ke depannya kita, atau aku dan amu, bisa bareng-bareng terus yaa.",
+  "Maaf kalau selama ini aku banyak salah, kurang peka atau bahkan nggak peka sama sekali, dan kadang belum bisa jadi seperti apa yang amu mau.\nMaaf juga kalau aku sering bikin amu marah, bikin amu kecewa, dan maaf kalau kadang aku marah2 ke amu. Maaf yaa 🤍",
+  "Tetaplah jadi amu yang lembut, kuat, dan penuh semangat.\nJangan ragu sama diri sendiri, karena amu jauh lebih hebat dari yang amuu kira.\nSemangat yaa untuk hari-hari ke depannya, jangan menyerah.\nAku yakin amu bisaaa💪\nSelamat ulang tahunnn yaa ♥️"
+];
+
+
+let i=0;
+function next(){if(i<pages.length-1){i++;text.innerText=pages[i]}}
+function prev(){if(i>0){i--;text.innerText=pages[i]}}
+
+setInterval(()=>{
+  const f=document.createElement("div");
+  f.className="fall";
+  f.innerHTML=Math.random()>.5?"💖":"🌸";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=3+Math.random()*3+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
